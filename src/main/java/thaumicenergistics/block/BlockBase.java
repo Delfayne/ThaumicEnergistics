@@ -46,17 +46,19 @@ public abstract class BlockBase extends Block {
 
     public static void spawnDrops(World world, BlockPos pos, List<ItemStack> drops) {
         if (ForgeUtil.isClient()) return;
-        drops.parallelStream()
-                .filter(is -> !is.isEmpty())
-                .forEach(
-                        is ->
-                                world.spawnEntity(
-                                        new EntityItem(
-                                                world,
-                                                randCoordOffset(pos.getX()),
-                                                randCoordOffset(pos.getY()),
-                                                randCoordOffset(pos.getZ()),
-                                                is)));
+        for (ItemStack drop : drops) {
+            if (drop.isEmpty()) {
+                continue;
+            }
+
+            world.spawnEntity(
+                    new EntityItem(
+                            world,
+                            randCoordOffset(pos.getX()),
+                            randCoordOffset(pos.getY()),
+                            randCoordOffset(pos.getZ()),
+                            drop));
+        }
     }
 
     @Override
